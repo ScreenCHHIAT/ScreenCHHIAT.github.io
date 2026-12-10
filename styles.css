@@ -181,6 +181,12 @@ code {
   letter-spacing: -0.03em;
 }
 
+.name-origin {
+  margin: -6px 0 18px;
+  color: #bae6fd;
+  font-size: 14px;
+}
+
 .lead {
   color: var(--muted);
   font-size: 16.5px;
