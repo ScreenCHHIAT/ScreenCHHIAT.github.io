@@ -141,3 +141,43 @@ document.querySelectorAll('#catalog-filters .pill-btn').forEach((pill) => {
 
 searchEl.addEventListener('input', renderCatalog);
 renderCatalog();
+
+/* ---------- platform detection ---------- */
+const PLATFORM_MAP = {
+  win32: 'windows',
+  windows: 'windows',
+  macintosh: 'macos',
+  macos: 'macos',
+  linux: 'linux',
+  x11: 'linux',
+};
+
+function detectPlatform() {
+  const ua = navigator.userAgent;
+  if (/Windows/i.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X/i.test(ua)) return 'macos';
+  if (/Linux|X11/i.test(ua)) return 'linux';
+  return null;
+}
+
+function highlightPlatform(platform) {
+  document.querySelectorAll('.cta-row a[data-platform]').forEach((btn) => {
+    btn.classList.remove('btn-primary', 'btn-secondary', 'btn-outline');
+    btn.classList.add('btn-outline');
+    if (btn.dataset.platform === platform) {
+      btn.classList.add('btn-primary');
+    }
+  });
+}
+
+const detected = detectPlatform();
+if (detected) {
+  highlightPlatform(detected);
+  const heroMeta = document.querySelector('.hero-meta');
+  if (heroMeta) {
+    const hint = document.createElement('span');
+    hint.className = 'platform-hint';
+    hint.textContent = `Detected: ${detected.charAt(0).toUpperCase() + detected.slice(1)}`;
+    heroMeta.appendChild(hint);
+  }
+}
