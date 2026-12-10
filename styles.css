@@ -70,7 +70,7 @@ code {
 }
 
 .version-badge {
-  margin-left: 8px;
+  margin-top: 2px;
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.14);
@@ -79,6 +79,16 @@ code {
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.version-badge:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.version-badge:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .nav-links {
@@ -156,8 +166,16 @@ code {
   margin-bottom: 16px;
 }
 
+.hero-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .hero h1 {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: clamp(2rem, 3.8vw, 3.15rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
